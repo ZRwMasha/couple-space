@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我们的空间</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- ========== 登录页面 ========== -->
+  <div id="loginPage" class="page active">
+    <div class="login-card">
+      <div class="heart-icon">💛</div>
+      <h1>我们的空间</h1>
+      <p class="login-subtitle">属于我们两个人的小世界</p>
+      <form id="loginForm">
+        <input type="password" id="passwordInput" placeholder="请输入密码" required autocomplete="off">
+        <button type="submit">进入空间</button>
+      </form>
+      <p id="loginError" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- ========== 主页面 ========== -->
+  <div id="mainPage" class="page">
+
+    <!-- 顶部状态栏 -->
+    <header class="top-bar">
+      <div class="partner-area">
+        <div class="partner-info" id="partnerInfo">
+          <span class="partner-avatar">👧</span>
+          <div class="partner-detail">
+            <span class="partner-name" id="partnerName">女朋友</span>
+            <span class="partner-status" id="partnerStatus">在线</span>
+          </div>
+        </div>
+        <div class="my-area">
+          <span class="my-status-label">我的状态：</span>
+          <select id="myStatusSelect" class="status-select">
+            <option value="online">🟢 在线</option>
+            <option value="working">💼 工作中</option>
+            <option value="studying">📚 学习中</option>
+            <option value="resting">☕ 休息中</option>
+            <option value="outside">🚶 外出</option>
+            <option value="sleeping">💤 睡觉</option>
+            <option value="missing">💕 想你</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- 消息列表 -->
+    <main class="chat-area" id="chatArea">
+      <div id="messagesContainer" class="messages-container">
+        <div id="messagesEnd" class="messages-end"></div>
+      </div>
+    </main>
+
+    <!-- 输入区域 -->
+    <footer class="input-area">
+      <div class="input-tabs">
+        <button class="tab-btn active" data-tab="text">💬 文字</button>
+        <button class="tab-btn" data-tab="video-link">🔗 视频链接</button>
+        <button class="tab-btn" data-tab="video-upload">📹 上传视频</button>
+      </div>
+
+      <!-- 文字输入 -->
+      <div class="input-panel active" id="textPanel">
+        <div class="input-row">
+          <textarea id="textInput" placeholder="写点什么..." rows="2"></textarea>
+          <button id="sendTextBtn" class="send-btn">发送</button>
+        </div>
+        <div class="translate-bar" id="translateBar">
+          <span class="translate-label">翻译为：</span>
+          <button class="translate-lang-btn" data-lang="zh">中文</button>
+          <button class="translate-lang-btn" data-lang="en">English</button>
+          <button class="translate-lang-btn" data-lang="ru">Русский</button>
+        </div>
+      </div>
+
+      <!-- 视频链接 -->
+      <div class="input-panel" id="videoLinkPanel">
+        <div class="input-row">
+          <input type="url" id="videoLinkInput" placeholder="粘贴视频链接 (YouTube, Bilibili...)" >
+          <button id="sendLinkBtn" class="send-btn">分享</button>
+        </div>
+      </div>
+
+      <!-- 视频上传 -->
+      <div class="input-panel" id="videoUploadPanel">
+        <div class="input-row">
+          <input type="file" id="videoFileInput" accept="video/*">
+          <button id="uploadBtn" class="send-btn">上传</button>
+        </div>
+        <p class="upload-hint">最大 50MB，支持 MP4、MOV 等格式</p>
+        <progress id="uploadProgress" class="upload-progress" value="0" max="100"></progress>
+      </div>
+    </footer>
+
+    <!-- 登出按钮 -->
+    <button id="logoutBtn" class="logout-btn" title="退出">🚪</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/status.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/translate.js"></script>
+  <script src="js/reactions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
